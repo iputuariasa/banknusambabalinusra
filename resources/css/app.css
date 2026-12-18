@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #eef6fc;
+    --color-brand-600: #0b79bd;
+    --color-brand-700: #09629a;
+    --color-brand-900: #0b3b5c;
+    --color-accent-500: #f7941d;
+    --color-accent-600: #e07f0b;
+}
+
+[x-cloak] { display: none !important; }
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+
+@layer components {
+    .adm-input {
+        @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-600/10;
+    }
+    .adm-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .adm-btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+    .adm-btn-ghost { @apply bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50; }
+}
+
+/* Editor teks di admin */
+.ql-toolbar.ql-snow {
+    @apply rounded-t-xl border-slate-300 bg-slate-50;
+    font-family: inherit;
+}
+.ql-container.ql-snow {
+    @apply rounded-b-xl border-slate-300 bg-white text-base;
+    font-family: inherit;
+}
+.ql-editor { min-height: 320px; }
+.ql-editor.ql-blank::before { font-style: normal; color: #94a3b8; }
+.ql-editor img { max-width: 100%; }
+
+/* Tampilan isi deskripsi di halaman publik */
+.konten-rich { @apply text-[15px] leading-relaxed text-slate-700; }
+.konten-rich h2 { @apply mb-3 mt-8 text-2xl font-extrabold text-brand-900; }
+.konten-rich h3 { @apply mb-2 mt-6 text-xl font-bold text-brand-900; }
+.konten-rich h4 { @apply mb-2 mt-5 text-lg font-bold text-brand-900; }
+.konten-rich strong { @apply font-bold text-brand-900; }
+.konten-rich ul { @apply my-4 list-disc pl-6; }
+.konten-rich ol { @apply my-4 list-decimal pl-6; }
+.konten-rich li { @apply my-1; }
+.konten-rich a { @apply font-semibold text-brand-600 underline; }
+.konten-rich blockquote { @apply my-6 border-l-4 border-accent-500 bg-slate-50 px-5 py-3 italic; }
+.konten-rich img { @apply my-6 h-auto max-w-full rounded-xl; }
+
+/* Spasi sama persis dengan editor: Enter sekali = pindah baris, baris kosong = jeda */
+.konten-rich p { @apply my-0; }
+.konten-rich p:empty::before { content: "\200b"; }
+
+.konten-rich .ql-align-center { text-align: center; }
+.konten-rich .ql-align-right { text-align: right; }
+.konten-rich .ql-align-justify { text-align: justify; }
+.konten-rich .ql-indent-1 { padding-left: 3rem; }
+.konten-rich .ql-indent-2 { padding-left: 6rem; }
+.konten-rich .ql-indent-3 { padding-left: 9rem; }
+
+/* Tabel */
+.konten-rich table { @apply my-6 block max-w-full overflow-x-auto; }
+.konten-rich tbody { @apply table w-full border-collapse; }
+.konten-rich td, .konten-rich th { @apply border border-slate-300 px-4 py-2.5 align-top text-sm; }
+.konten-rich tbody tr:first-child td { @apply bg-brand-50 font-bold text-brand-900; }
+
+/* Tabel di dalam editor */
+.ql-editor table { @apply w-full; table-layout: fixed; }
+.ql-editor table td { border: 1px solid #cbd5e1; padding: 6px 10px; }
+
+.ql-tabel-bar {
+    @apply flex flex-wrap gap-1.5 border border-t-0 border-slate-300 bg-slate-100 px-3 py-2;
+}
+.ql-tabel-bar[hidden] { display: none; }
+.ql-tabel-bar button {
+    @apply rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 ring-1 ring-slate-300 transition hover:bg-brand-50 hover:text-brand-700;
+}
+.ql-tabel-bar button:last-child { @apply text-red-600 hover:bg-red-50; }
+
+/* Peta (Leaflet) */
+.peta-kantor .leaflet-container { font-family: inherit; background: #e8eef4; }
+.peta-kantor .leaflet-tile-pane { filter: saturate(0.75) contrast(1.02); }
+
+.pin-kantor { background: transparent; border: 0; }
+.pin {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    box-shadow: 0 6px 14px rgb(11 59 92 / 0.35);
+    transform: rotate(-45deg);
+    transition: transform 0.2s;
+}
+.pin::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+.pin-kantor:hover .pin { transform: rotate(-45deg) scale(1.15); }
+.pin-pusat { background: #f7941d; }
+.pin-cabang { background: #0b79bd; }
+.pin-skk { background: #0b3b5c; }
+.pin-kas { background: #38a3a5; }
+
+.peta-kantor .leaflet-popup-content-wrapper {
+    padding: 4px;
+    border-radius: 1rem;
+    box-shadow: 0 20px 40px -12px rgb(11 59 92 / 0.35);
+}
+.peta-kantor .leaflet-popup-content { margin: 14px 16px; font-size: 13px; line-height: 1.5; }
+.peta-kantor .pop-jenis { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #94a3b8; }
+.peta-kantor .pop-nama { margin: 2px 0 6px; font-size: 15px; font-weight: 800; color: #0b3b5c; }
+.peta-kantor .pop-teks { margin: 0 0 4px; color: #475569; }
+.peta-kantor .pop-arah { display: inline-block; margin-top: 6px; font-weight: 700; color: #0b79bd; text-decoration: none; }
+.peta-kantor .pop-arah:hover { color: #f7941d; }
+
+/* Animasi bagian beranda */
+.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@keyframes melayang {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+.melayang { animation: melayang 5s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+
+/* Cahaya yang mengikuti kursor di dalam kartu */
+.spotlight { position: relative; overflow: hidden; }
+.spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(247 148 29 / 0.16), transparent 45%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .melayang { animation: none; }
+}
+
+/* ===== Langkah pengajuan (timeline) ===== */
+.lp-step { --d: 0s; }
+
+@media (min-width: 768px) {
+    .lp-list { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: 2rem; }
+    .lp-step { --d: calc(var(--i, 0) * .35s); }
+}
+
+/* garis penghubung */
+.lp-fill {
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform .9s cubic-bezier(.65, 0, .35, 1);
+}
+@media (min-width: 768px) {
+    .lp-fill { transform-origin: left; transform: scaleX(0); }
+}
+.lp-step.is-active .lp-fill { transform: none; transition-delay: calc(var(--d) + .35s); }
+
+/* kartu muncul */
+.js .lp-card {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .2, 1);
+    transition-delay: calc(var(--d) + .15s);
+}
+.js .lp-step.is-in .lp-card { opacity: 1; transform: none; }
+
+/* node */
+.lp-node {
+    transition: background-color .4s, border-color .4s, color .4s,
+                box-shadow .4s, scale .4s cubic-bezier(.3, 1.6, .5, 1);
+    transition-delay: var(--d);
+}
+.lp-node::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 2px solid #f7941d;
+    opacity: 0;
+}
+.lp-step.is-active .lp-node {
+    background-color: #f7941d;
+    border-color: #f7941d;
+    color: #fff;
+    scale: 1.1;
+    box-shadow: 0 0 22px rgba(247, 148, 29, .5);
+}
+.lp-step.is-current .lp-node::after {
+    animation: lp-pulse 2.2s ease-out infinite;
+    animation-delay: calc(var(--d) + .6s);
+}
+@keyframes lp-pulse { from { opacity: .8; scale: .9; } to { opacity: 0; scale: 1.7; } }
+
+.lp-float { animation: lp-float 9s ease-in-out infinite; }
+@keyframes lp-float { 50% { transform: translate(30px, 24px) scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .js .lp-card { opacity: 1; transform: none; transition: none; }
+    .lp-fill { transform: none; transition: none; }
+    .lp-float, .lp-step.is-current .lp-node::after { animation: none; }
+}
+
+/* ===== Mitra (logo tergantung) ===== */
+.js .mt-drop {
+    opacity: 0;
+    transform: translateY(-70px);
+    transition: opacity .6s ease, transform 1s cubic-bezier(.34, 1.56, .64, 1);
+    transition-delay: calc(var(--i, 0) * .09s);
+}
+.js .mt-drop.is-in { opacity: 1; transform: none; }
+
+.mt-swing {
+    transform-origin: top center;
+    animation: mt-swing var(--dur, 5s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+.mt-swing:hover,
+.mt-swing:focus-within { animation-play-state: paused; }
+
+@keyframes mt-swing {
+    from { transform: rotate(-5deg); }
+    to   { transform: rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .mt-drop { opacity: 1; transform: none; transition: none; }
+    .mt-swing { animation: none; }
+}
